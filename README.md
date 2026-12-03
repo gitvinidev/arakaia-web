@@ -60,18 +60,31 @@ python manage.py runserver
 ## Roteiro para testar
 
 1. No admin, cadastre algumas **categorias** (ex.: Shows, Sarau, Teatro).
-2. No site, crie uma conta marcando **"Sou organizador de eventos"**.
+2. No site, crie uma conta marcando **"Também quero organizar eventos"**.
 3. Em **Meus eventos → Novo evento**, cadastre um evento, adicione um **lote** e clique em **Publicar**.
 4. Saia da conta e, como visitante, abra o evento e coloque ingressos no **carrinho**.
 5. Clique em **Finalizar compra**: o site pede login ou cadastro e volta para o resumo do pedido.
 6. Clique em **Confirmar pagamento** (simulado): os ingressos aparecem em **Meus ingressos** com o QR code.
 7. Como organizador, abra o evento e clique em **Participantes** para ver quem comprou.
 
+## Regras que vale conhecer
+
+- **Virada de lote:** no lote, marque **"Liberar só quando o lote anterior esgotar"**. Ele aparece como
+  "Em breve" até o lote cadastrado antes dele esgotar.
+- **Virar organizador:** quem já tem conta de participante clica em **"Quero vender ingressos"** e ativa a
+  área de organizador na mesma conta (mesmo e-mail).
+- **Destaque:** no admin, em Eventos, marque **"em destaque"** para o evento aparecer no topo da página
+  inicial. Se nenhum estiver marcado, o destaque é o próximo evento.
+- **Eventos passados:** depois da data, o evento some das listas e deixa de vender ingressos.
+- **Exclusão protegida:** evento ou lote com ingresso vendido não pode ser excluído; o organizador pode
+  despublicar o evento.
+
 ## Observações
 
 - O pagamento é **simulado**: não há cobrança nem dados de cartão.
 - O banco de dados (`db.sqlite3`) e as imagens enviadas (`media/`) não fazem parte do repositório; cada instalação cria os seus.
 - As configurações estão em modo de desenvolvimento (`DEBUG = True`).
+- O projeto ainda não tem testes automatizados.
 
 ## Autor
 
