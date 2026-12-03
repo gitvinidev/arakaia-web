@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Meus ingressos{% endblock %}
+
+{% block content %}
+<div class="col-lg-9 mx-auto">
+    <h1 class="titulo-pagina mb-1">Meus ingressos</h1>
+    {% if total %}
+        <p class="texto-suave mb-4">{{ total }} ingresso{{ total|pluralize }} comprado{{ total|pluralize }}. Cada um tem um código único e um QR code.</p>
+
+        <section class="mb-5">
+            <h2 class="h3 mb-3">Próximos eventos</h2>
+            {# proximos e passados vêm de meus_ingressos; o cartão fica em _bilhete.html #}
+            {% for ingresso in proximos %}
+                {% include 'pedidos/_bilhete.html' with passado=False %}
+            {% empty %}
+                <p class="texto-suave">Nenhum ingresso para eventos futuros. <a href="{% url 'home' %}" class="fw-semibold">Ver eventos</a></p>
+            {% endfor %}
+        </section>
+
+        {% if passados %}
+            <section>
+                <h2 class="h3 mb-1">Eventos que já passaram</h2>
+                <p class="texto-suave mb-3">Ficam aqui como histórico das suas compras. O QR code não vale mais para entrar.</p>
+                {% for ingresso in passados %}
+                    {% include 'pedidos/_bilhete.html' with passado=True %}
+                {% endfor %}
+            </section>
+        {% endif %}
+    {% else %}
+        <div class="cartao text-center p-5 mt-3">
+            <i class="bi bi-ticket-perforated display-5 icone-info"></i>
+            <h2 class="h4 mt-2">Você ainda não comprou ingressos</h2>
+            <a href="{% url 'home' %}" class="btn btn-arakaia mt-2">Ver eventos</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
